@@ -15,13 +15,15 @@ import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 import SearchModal from './components/SearchModal';
 
+type Theme = 'light' | 'dark';
+
 export default function App() {
-  const [fsScale, setFsScale] = useLocalStorage('lv-fs', 1);
-  const [theme, setTheme] = useLocalStorage('lv-theme', 'light');
+  const [fsScale, setFsScale] = useLocalStorage<number>('lv-fs', 1);
+  const [theme, setTheme] = useLocalStorage<Theme>('lv-theme', 'light');
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--fs-scale', fsScale);
+    document.documentElement.style.setProperty('--fs-scale', String(fsScale));
   }, [fsScale]);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function App() {
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
   useEffect(() => {
-    const handler = (e) => {
+    const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen(prev => !prev);

@@ -6,7 +6,7 @@ export default function Newsletter() {
   const [selected, setSelected] = useState(new Set(['Lao động', 'Thuế']));
   const [email, setEmail] = useState('');
 
-  const toggle = (topic) => {
+  const toggle = (topic: string) => {
     setSelected(prev => {
       const next = new Set(prev);
       next.has(topic) ? next.delete(topic) : next.add(topic);
@@ -14,7 +14,7 @@ export default function Newsletter() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert('Đã đăng ký (demo).');
   };

@@ -18,7 +18,7 @@ const CHIPS = [
 export default function Hero() {
   const [value, setValue] = useState('');
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
-  const textareaRef = useRef(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -36,13 +36,13 @@ export default function Hero() {
     ta.style.height = Math.min(ta.scrollHeight, 220) + 'px';
   };
 
-  const handleChip = (text) => {
+  const handleChip = (text: string) => {
     setValue(text);
     requestAnimationFrame(autosize);
     textareaRef.current?.focus();
   };
 
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
     }

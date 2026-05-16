@@ -66,7 +66,13 @@ const ChevronIcon = () => (
   </svg>
 );
 
-function FAQItem({ q, a, defaultOpen = false }) {
+interface FAQItemProps {
+  q: string;
+  a: React.ReactNode;
+  defaultOpen?: boolean;
+}
+
+function FAQItem({ q, a, defaultOpen = false }: FAQItemProps) {
   const [open, setOpen] = useState(defaultOpen);
 
   return (

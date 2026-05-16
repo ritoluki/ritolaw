@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react';
 
-export default function SearchModal({ isOpen, onClose }) {
-  const inputRef = useRef(null);
+interface SearchModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -10,11 +15,11 @@ export default function SearchModal({ isOpen, onClose }) {
   }, [isOpen]);
 
   useEffect(() => {
-    const handler = (e) => {
+    const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) onClose();
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        isOpen ? onClose() : null;
+        if (isOpen) onClose();
       }
     };
     document.addEventListener('keydown', handler);

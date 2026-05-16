@@ -1,4 +1,16 @@
-export default function Header({ fsScale, setFsScale, theme, setTheme, onSearchOpen }) {
+import { Dispatch, SetStateAction } from 'react';
+
+type Theme = 'light' | 'dark';
+
+interface HeaderProps {
+  fsScale: number;
+  setFsScale: Dispatch<SetStateAction<number>>;
+  theme: Theme;
+  setTheme: Dispatch<SetStateAction<Theme>>;
+  onSearchOpen: () => void;
+}
+
+export default function Header({ fsScale, setFsScale, theme, setTheme, onSearchOpen }: HeaderProps) {
   return (
     <header className="header">
       <div className="header-top">
@@ -56,9 +68,9 @@ export default function Header({ fsScale, setFsScale, theme, setTheme, onSearchO
             </button>
 
             <div className="fs-toggle" role="group" aria-label="Cỡ chữ">
-              {[{ v: 0.9, label: 'A−', cls: 'a-small', ariaLabel: 'Giảm cỡ chữ' },
+              {([{ v: 0.9, label: 'A−', cls: 'a-small', ariaLabel: 'Giảm cỡ chữ' },
                 { v: 1, label: 'A', cls: '', ariaLabel: 'Cỡ chữ mặc định' },
-                { v: 1.15, label: 'A+', cls: 'a-large', ariaLabel: 'Tăng cỡ chữ' }].map(({ v, label, cls, ariaLabel }) => (
+                { v: 1.15, label: 'A+', cls: 'a-large', ariaLabel: 'Tăng cỡ chữ' }] as const).map(({ v, label, cls, ariaLabel }) => (
                 <button
                   key={v}
                   type="button"
